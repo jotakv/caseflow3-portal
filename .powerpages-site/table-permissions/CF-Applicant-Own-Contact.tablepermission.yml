@@ -1,7 +1,7 @@
 adx_entitypermission_webrole:
 - 42534dd6-ae1a-4cc3-9450-0f64f9f8a213
-append: false
-appendto: true
+append: true
+appendto: false
 create: false
 delete: false
 entitylogicalname: contact
