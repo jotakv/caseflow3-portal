@@ -73,7 +73,7 @@ h1 {
 }
 
 .lead {
-  max-inline-size: 36rem;
+  max-inline-size: 44rem;
   margin-block-start: 1.25rem;
   color: var(--color-text-muted);
   font-size: clamp(1.125rem, 2.5vw, 1.375rem);
