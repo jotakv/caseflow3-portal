@@ -1,0 +1,4 @@
+description: Rellena el contacto en el primer inicio de sesion (UPN como correo)
+id: 48376b6b-cfea-43dd-998a-26c7c7017c78
+name: Authentication/OpenIdConnect/AzureAD/RegistrationClaimsMapping
+value: "firstname=given_name,lastname=family_name,emailaddress1=upn"

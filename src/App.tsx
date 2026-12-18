@@ -1,38 +1,26 @@
-const SITE_NAME = 'CaseFlow 3'
-const STEPS = ['Presenta tu solicitud', 'La revisamos', 'Consulta el resultado']
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import RequireAuth from './components/RequireAuth'
+import Home from './pages/Home'
+import MyRequests from './pages/MyRequests'
+import NewRequest from './pages/NewRequest'
+import NotFound from './pages/NotFound'
+import RequestDetail from './pages/RequestDetail'
 
 export default function App() {
   return (
-    <>
-      <header className="site-header">
-        <p className="container site-name">{SITE_NAME}</p>
-      </header>
-
-      <main className="container">
-        <h1>Tus solicitudes, en un solo lugar</h1>
-        <p className="lead">
-          Un portal sencillo para presentar solicitudes y consultar su estado.
-        </p>
-
-        <ol className="steps">
-          {STEPS.map((step, index) => (
-            <li key={step}>
-              <span className="step-number" aria-hidden="true">
-                {index + 1}
-              </span>
-              <span className="step-text">{step}</span>
-            </li>
-          ))}
-        </ol>
-
-        <p className="notice">
-          Próximamente podrás iniciar sesión y presentar tu solicitud.
-        </p>
-      </main>
-
-      <footer className="site-footer">
-        <p className="container">{SITE_NAME}</p>
-      </footer>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route element={<RequireAuth />}>
+            <Route path="nueva-solicitud" element={<NewRequest />} />
+            <Route path="mis-solicitudes" element={<MyRequests />} />
+            <Route path="solicitudes/:id" element={<RequestDetail />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
