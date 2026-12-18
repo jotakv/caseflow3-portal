@@ -1,0 +1,4 @@
+description: A true or false value. If set to true, the portal will display the terms and conditions of the site. Users must agree to the terms and conditions before they are considered authenticated and can use the site.
+id: 7d640b3d-f9f2-4482-872b-d29d2766bb4d
+name: Authentication/Registration/TermsAgreementEnabled
+value: false

@@ -1,0 +1,4 @@
+description: Set whether the header web template is output cached.
+id: 3e1ff9d2-5eaa-47c2-a7d3-ef14ad7dfa14
+name: Header/OutputCache/Enabled
+value: True

@@ -1,0 +1,4 @@
+description: Sets whether or not the portal can redirect the user to the profile page after successful sign-in. By default, it is set to true.
+id: 3200b90c-777c-4e8a-8251-d1124495f3fa
+name: Authentication/Registration/ProfileRedirectEnabled
+value: true

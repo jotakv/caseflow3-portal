@@ -1,0 +1,4 @@
+description: Used to group a set of entities under an entry in the record type facet view.
+id: 0118e11b-25dc-42dc-8c05-b1832b3bb6b4
+name: Search/RecordTypeFacetsEntities
+value: Downloads:annotation,adx_webfile
