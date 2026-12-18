@@ -1,0 +1,12 @@
+adx_entitypermission_webrole:
+- 42534dd6-ae1a-4cc3-9450-0f64f9f8a213
+append: false
+appendto: true
+create: false
+delete: false
+entitylogicalname: contact
+entityname: CF - Applicant - Own Contact
+id: ad8b8c01-9323-45e0-a36c-c77b67f40330
+read: false
+scope: 756150004
+write: false

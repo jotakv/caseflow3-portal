@@ -1,0 +1,12 @@
+adx_entitypermission_webrole:
+- 42534dd6-ae1a-4cc3-9450-0f64f9f8a213
+append: false
+appendto: true
+create: false
+delete: false
+entitylogicalname: al_requesttype
+entityname: CF - Applicant - RequestType Catalog
+id: f3d27f85-bf4e-46e7-8391-389ce79eade2
+read: true
+scope: 756150000
+write: false

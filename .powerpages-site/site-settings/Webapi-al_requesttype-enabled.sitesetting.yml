@@ -1,0 +1,4 @@
+description: Habilita la Web API para al_requesttype
+id: 0b050d90-7634-4147-a224-f42bd0b97d4a
+name: Webapi/al_requesttype/enabled
+value: true

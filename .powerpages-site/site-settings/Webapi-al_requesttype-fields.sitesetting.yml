@@ -1,0 +1,4 @@
+description: Columnas usadas por el portal en al_requesttype
+id: e7d931ed-78ae-49bf-816e-02e2a1f1ce1a
+name: Webapi/al_requesttype/fields
+value: "al_isactive,al_name,al_portalenabled,al_requesttypeid,al_sortorder,al_validfrom,al_validto"
