@@ -48,15 +48,15 @@ interface RequestRow {
   al_requestnumber: string | null
   al_name: string
   al_description?: string | null
-  al_requeststatus: number | null
-  al_submittedon: string | null
+  al_requeststatus?: number | null
+  al_submittedon?: string | null
   al_laststatuschangedon: string | null
   [typeName: `_al_requesttypeid_value${string}`]: string | null | undefined
 }
 
 // Cada columna usada aquí debe figurar en Webapi/<tabla>/fields, y ninguna más.
 const SUMMARY_COLUMNS =
-  'al_requestid,al_requestnumber,al_name,_al_requesttypeid_value,al_requeststatus,al_submittedon,al_laststatuschangedon'
+  'al_requestid,al_requestnumber,al_name,_al_requesttypeid_value,al_laststatuschangedon'
 
 function toSummary(row: RequestRow): RequestSummary {
   return {
@@ -64,8 +64,8 @@ function toSummary(row: RequestRow): RequestSummary {
     number: row.al_requestnumber,
     subject: row.al_name,
     type: row[`_al_requesttypeid_value${FORMATTED}`] ?? null,
-    status: row.al_requeststatus,
-    submittedOn: row.al_submittedon,
+    status: row.al_requeststatus ?? null,
+    submittedOn: row.al_submittedon ?? null,
     lastChangedOn: row.al_laststatuschangedon,
   }
 }
