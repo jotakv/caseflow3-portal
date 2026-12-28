@@ -13,5 +13,5 @@ export default function SavedNotice() {
   }, [state])
 
   // La región existe vacía antes de rellenarse para que el lector de pantalla la anuncie.
-  return <div role="status">{visible && <p className="notice">Guardado como borrador</p>}</div>
+  return <div role="status">{visible && <p className="notice">Saved as draft</p>}</div>
 }

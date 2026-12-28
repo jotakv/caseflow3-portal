@@ -1,13 +1,41 @@
 <!DOCTYPE html>
-<html lang="es-ES" dir="ltr">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CaseFlow 3</title>
     <link rel="icon" href="data:," />
+    <style>
+      .cf-boot {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: #f7faf9;
+      }
+      .cf-boot i {
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 3px solid #e0f0eb;
+        border-top-color: #0b6b57;
+        border-radius: 50%;
+        animation: cf-boot-spin 0.8s linear infinite;
+      }
+      @keyframes cf-boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cf-boot i {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="cf-boot" role="status" aria-label="Loading"><i></i></div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

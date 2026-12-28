@@ -4,10 +4,10 @@ import PageTitle from '../components/PageTitle'
 export default function NotFound() {
   return (
     <>
-      <PageTitle>Página no encontrada</PageTitle>
+      <PageTitle>Page not found</PageTitle>
       <div className="actions">
         <Link to="/" className="button">
-          Volver al inicio
+          Back to home
         </Link>
       </div>
     </>

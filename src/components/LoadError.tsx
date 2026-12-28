@@ -16,9 +16,9 @@ export default function LoadError({ error, message, onRetry }: Props) {
     <div className="panel">
       <p role="alert">
         {status === 401
-          ? 'Tu sesión ha caducado. Vuelve a iniciar sesión.'
+          ? 'Your session has expired. Please sign in again.'
           : status === 403
-            ? 'Tu cuenta no tiene acceso a las solicitudes. Pide que te lo activen.'
+            ? 'Your account does not have access to requests. Ask for access to be enabled.'
             : message}
       </p>
       <div className="actions">
@@ -26,7 +26,7 @@ export default function LoadError({ error, message, onRetry }: Props) {
           <LoginButton returnUrl={pathname} />
         ) : (
           <button type="button" className="button button-secondary" onClick={onRetry}>
-            Reintentar
+            Try again
           </button>
         )}
       </div>

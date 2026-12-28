@@ -1,14 +1,14 @@
 // Único mapa de al_requeststatus a textos para la persona solicitante.
 const LABELS: Record<number, string> = {
-  120910000: 'Borrador',
-  120910001: 'Enviada',
-  120910003: 'En revisión',
-  120910004: 'Pendiente de tu información',
-  120910010: 'Aprobada',
-  120910011: 'Rechazada',
-  120910012: 'Cerrada',
+  120910000: 'Draft',
+  120910001: 'Submitted',
+  120910003: 'In review',
+  120910004: 'Waiting for your information',
+  120910010: 'Approved',
+  120910011: 'Rejected',
+  120910012: 'Closed',
 }
 
 export function getStatusLabel(status: number | null): string {
-  return (status !== null && LABELS[status]) || 'En tramitación'
+  return (status !== null && LABELS[status]) || 'In progress'
 }

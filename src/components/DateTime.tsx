@@ -1,4 +1,4 @@
-const FORMAT = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' })
+const FORMAT = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 
 export default function DateTime({ value }: { value: string | null }) {
   if (!value) return <>—</>

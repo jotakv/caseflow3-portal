@@ -1,30 +1,41 @@
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { getCurrentUser, getDisplayName, logout } from '../services/authService'
 import LoginButton from './LoginButton'
+import ProgressBar from './ProgressBar'
 
 export default function Layout() {
   const user = getCurrentUser()
   const { pathname } = useLocation()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 4)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
 
   return (
     <>
-      <header className="site-header">
+      <ProgressBar />
+      <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
         <div className="container header-row">
           <Link to="/" className="site-name">
             CaseFlow 3
           </Link>
           {user ? (
             <>
-              <nav className="site-nav" aria-label="Principal">
-                <NavLink to="/nueva-solicitud">Nueva solicitud</NavLink>
-                <NavLink to="/mis-solicitudes">Mis solicitudes</NavLink>
+              <nav className="site-nav" aria-label="Main">
+                <NavLink to="/nueva-solicitud">New request</NavLink>
+                <NavLink to="/mis-solicitudes">My requests</NavLink>
               </nav>
               <div className="session">
                 <span className="user-name" dir="auto">
                   {getDisplayName(user)}
                 </span>
                 <button type="button" className="button button-secondary" onClick={logout}>
-                  Cerrar sesión
+                  Sign out
                 </button>
               </div>
             </>

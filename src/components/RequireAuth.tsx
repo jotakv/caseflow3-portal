@@ -10,8 +10,8 @@ export default function RequireAuth() {
 
   return (
     <>
-      <PageTitle>Inicia sesión para continuar</PageTitle>
-      <p className="lead">Necesitas una sesión para presentar o consultar tus solicitudes.</p>
+      <PageTitle>Sign in to continue</PageTitle>
+      <p className="lead">You need to sign in to submit or view your requests.</p>
       <div className="actions">
         <LoginButton returnUrl={pathname} />
       </div>

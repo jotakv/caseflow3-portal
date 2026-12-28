@@ -1,14 +1,16 @@
 // La sesión la gestiona Power Pages en el servidor (cookie). Este código solo decide
 // qué se muestra; quien protege los datos son los Table Permissions.
 
+import { beginLoading } from './loadingTracker'
+
 const DEV_SIGNED_OUT = 'cf3-dev-signed-out'
 
 // Solo en `npm run dev`: Vite elimina este usuario de la compilación de producción.
 const DEV_USER: PowerPagesUser | undefined = import.meta.env.DEV
   ? {
       userName: 'dev',
-      firstName: 'Usuario',
-      lastName: 'de desarrollo',
+      firstName: 'Development',
+      lastName: 'user',
       contactId: '00000000-0000-0000-0000-000000000000',
       userRoles: ['Authenticated Users', 'CF External Applicant'],
     }
@@ -24,17 +26,17 @@ export function getCurrentUser(): PowerPagesUser | undefined {
 
 export function getDisplayName(user: PowerPagesUser): string {
   const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ')
-  return fullName || user.email || 'Usuario'
+  return fullName || user.email || 'User'
 }
 
 export async function fetchAntiForgeryToken(): Promise<string> {
   const response = await fetch('/_layout/tokenhtml', { credentials: 'same-origin' })
-  if (!response.ok) throw new Error(`Token no disponible (${response.status})`)
+  if (!response.ok) throw new Error(`Token not available (${response.status})`)
   const html = await response.text()
   const token = new DOMParser()
     .parseFromString(html, 'text/html')
     .querySelector<HTMLInputElement>('input[name="__RequestVerificationToken"]')?.value
-  if (!token) throw new Error('Token no disponible')
+  if (!token) throw new Error('Token not available')
   return token
 }
 
@@ -48,13 +50,25 @@ export async function login(returnUrl: string): Promise<void> {
 
   // El identificador del proveedor se obtiene del sitio: no se guarda ningún tenant en el código.
   const tenant = window.Microsoft?.Dynamic365?.Portal?.tenant
-  if (!tenant) throw new Error('Proveedor de identidad no disponible')
+  if (!tenant) throw new Error('Identity provider not available')
 
-  const fields = {
-    __RequestVerificationToken: await fetchAntiForgeryToken(),
-    provider: `https://login.windows.net/${tenant}/`,
-    returnUrl,
+  const endLoading = beginLoading()
+  try {
+    const token = await fetchAntiForgeryToken()
+    submitLogin({
+      __RequestVerificationToken: token,
+      provider: `https://login.windows.net/${tenant}/`,
+      returnUrl,
+    })
+    // La barra sigue hasta salir de la página; si se vuelve atrás y se restaura, se retira.
+    window.addEventListener('pageshow', endLoading, { once: true })
+  } catch (error) {
+    endLoading()
+    throw error
   }
+}
+
+function submitLogin(fields: Record<string, string>): void {
   const form = document.createElement('form')
   form.method = 'POST'
   form.action = '/Account/Login/ExternalLogin'

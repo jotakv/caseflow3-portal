@@ -1,19 +1,19 @@
 import { Link } from 'react-router-dom'
 import PageTitle from '../components/PageTitle'
 
-const STEPS = ['Presenta tu solicitud', 'La revisamos', 'Consulta el resultado']
+const STEPS = ['Submit your request', 'We review it', 'Check the outcome']
 
 export default function Home() {
   return (
     <>
-      <PageTitle hero>Tus solicitudes, en un solo lugar</PageTitle>
-      <p className="lead">Un portal sencillo para presentar solicitudes y consultar su estado.</p>
+      <PageTitle hero>Your requests, all in one place</PageTitle>
+      <p className="lead">A simple portal to submit requests and check their status.</p>
       <div className="actions">
         <Link to="/nueva-solicitud" className="button">
-          Nueva solicitud
+          New request
         </Link>
         <Link to="/mis-solicitudes" className="button button-secondary">
-          Mis solicitudes
+          My requests
         </Link>
       </div>
 

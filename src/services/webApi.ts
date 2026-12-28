@@ -1,5 +1,6 @@
 // Cliente mínimo de la Web API de Power Pages. La sesión viaja en la cookie.
 import { fetchAntiForgeryToken } from './authService'
+import { trackLoading } from './loadingTracker'
 
 const TOKEN_INVALID = '90040107'
 export const FORMATTED = '@OData.Community.Display.V1.FormattedValue'
@@ -54,16 +55,17 @@ export function odataUrl(resource: string, query: Record<string, string>): strin
 export async function getJson<T>(path: string, pageSize?: number): Promise<T> {
   const prefer = ['odata.include-annotations="OData.Community.Display.V1.FormattedValue"']
   if (pageSize) prefer.push(`odata.maxpagesize=${pageSize}`)
-  const response = await request(path, {}, prefer.join(','))
-  return (await response.json()) as T
+  return trackLoading(async () => {
+    const response = await request(path, {}, prefer.join(','))
+    return (await response.json()) as T
+  })
 }
 
 /** Crea un registro y devuelve su id, si el servidor lo comunica. */
 export async function create(entitySet: string, body: object): Promise<string | undefined> {
-  const response = await request(`/_api/${entitySet}`, {
-    method: 'POST',
-    body: JSON.stringify(body),
-  })
+  const response = await trackLoading(() =>
+    request(`/_api/${entitySet}`, { method: 'POST', body: JSON.stringify(body) }),
+  )
   const id =
     response.headers.get('entityid') ??
     response.headers.get('OData-EntityId') ??
@@ -74,6 +76,6 @@ export async function create(entitySet: string, body: object): Promise<string | 
 /** El enlace a la página siguiente es absoluto: se conserva solo la ruta, en este mismo sitio. */
 export function toLocalPath(nextLink: string): string {
   const url = new URL(nextLink, window.location.origin)
-  if (!url.pathname.startsWith('/_api/')) throw new Error('Enlace de página no válido')
+  if (!url.pathname.startsWith('/_api/')) throw new Error('Invalid page link')
   return url.pathname + url.search
 }

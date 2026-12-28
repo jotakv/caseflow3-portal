@@ -20,13 +20,13 @@ const FIELDS: (keyof Draft)[] = ['typeId', 'subject', 'description']
 
 function validate(draft: Draft): Errors {
   const errors: Errors = {}
-  if (!draft.typeId) errors.typeId = 'Elige un tipo de solicitud.'
-  if (!draft.subject) errors.subject = 'Escribe el asunto.'
+  if (!draft.typeId) errors.typeId = 'Choose a request type.'
+  if (!draft.subject) errors.subject = 'Enter a subject.'
   else if (draft.subject.length > SUBJECT_MAX)
-    errors.subject = `El asunto tiene ${draft.subject.length} caracteres; el máximo es ${SUBJECT_MAX}.`
-  if (!draft.description) errors.description = 'Escribe la descripción.'
+    errors.subject = `The subject has ${draft.subject.length} characters; the maximum is ${SUBJECT_MAX}.`
+  if (!draft.description) errors.description = 'Enter a description.'
   else if (draft.description.length > DESCRIPTION_MAX)
-    errors.description = `La descripción tiene ${draft.description.length} caracteres; el máximo es ${DESCRIPTION_MAX}.`
+    errors.description = `The description has ${draft.description.length} characters; the maximum is ${DESCRIPTION_MAX}.`
   return errors
 }
 
@@ -35,16 +35,16 @@ export default function NewRequest() {
 
   return (
     <>
-      <PageTitle>Nueva solicitud</PageTitle>
+      <PageTitle>New request</PageTitle>
       {state.status === 'loading' && (
         <p className="panel" role="status">
-          Cargando el formulario…
+          Loading the form…
         </p>
       )}
       {state.status === 'error' && (
         <LoadError
           error={state.error}
-          message="No se ha podido cargar el formulario."
+          message="We couldn't load the form."
           onRetry={retry}
         />
       )}
@@ -52,7 +52,7 @@ export default function NewRequest() {
         (state.data.length > 0 ? (
           <RequestForm types={state.data} />
         ) : (
-          <p className="panel">Ahora mismo no hay ningún tipo de solicitud disponible.</p>
+          <p className="panel">There are no request types available right now.</p>
         ))}
     </>
   )
@@ -124,12 +124,12 @@ function RequestForm({ types }: { types: RequestType[] }) {
 
   return (
     <form ref={formRef} className="form" onSubmit={handleSubmit} noValidate>
-      <p className="hint">Todos los campos son obligatorios.</p>
+      <p className="hint">All fields are required.</p>
 
       <div className="field">
-        <label htmlFor="typeId">Tipo</label>
+        <label htmlFor="typeId">Type</label>
         <select {...fieldProps('typeId')} onChange={(event) => update('typeId', event.target.value)}>
-          <option value="">Elige un tipo</option>
+          <option value="">Choose a type</option>
           {types.map((type) => (
             <option key={type.id} value={type.id}>
               {type.name}
@@ -140,9 +140,9 @@ function RequestForm({ types }: { types: RequestType[] }) {
       </div>
 
       <div className="field">
-        <label htmlFor="subject">Asunto</label>
+        <label htmlFor="subject">Subject</label>
         <p id="subject-hint" className="hint">
-          Máximo {SUBJECT_MAX} caracteres.
+          Maximum {SUBJECT_MAX} characters.
         </p>
         <input
           {...fieldProps('subject', true)}
@@ -155,9 +155,9 @@ function RequestForm({ types }: { types: RequestType[] }) {
       </div>
 
       <div className="field">
-        <label htmlFor="description">Descripción</label>
+        <label htmlFor="description">Description</label>
         <p id="description-hint" className="hint">
-          Máximo {DESCRIPTION_MAX} caracteres.
+          Maximum {DESCRIPTION_MAX} characters.
         </p>
         <textarea
           {...fieldProps('description', true)}
@@ -172,7 +172,7 @@ function RequestForm({ types }: { types: RequestType[] }) {
 
       <div className="actions">
         <button type="submit" className="button" disabled={saving}>
-          {saving ? 'Guardando…' : 'Guardar borrador'}
+          {saving ? 'Saving…' : 'Save draft'}
         </button>
       </div>
     </form>
@@ -184,7 +184,7 @@ function SaveError({ status }: { status: number }) {
     return (
       <div className="alert">
         <p role="alert">
-          Tu sesión ha caducado. Copia tu texto antes de iniciar sesión: no se conservará.
+          Your session has expired. Copy your text before signing in: it will not be kept.
         </p>
         <div className="actions">
           <LoginButton returnUrl="/nueva-solicitud" />
@@ -196,9 +196,9 @@ function SaveError({ status }: { status: number }) {
   if (status === 0 || status >= 500) {
     return (
       <p className="alert" role="alert">
-        No hemos podido confirmar si el borrador se ha guardado. Antes de repetirlo, compruébalo en{' '}
+        We couldn't confirm whether the draft was saved. Before trying again, check{' '}
         <Link to="/mis-solicitudes" target="_blank" rel="noopener">
-          Mis solicitudes (se abre en otra pestaña)
+          My requests (opens in a new tab)
         </Link>
         .
       </p>
@@ -207,8 +207,8 @@ function SaveError({ status }: { status: number }) {
   return (
     <p className="alert" role="alert">
       {status === 403
-        ? 'Tu cuenta no tiene permiso para crear solicitudes. El borrador no se ha guardado.'
-        : 'El borrador no se ha guardado. Revisa los datos e inténtalo de nuevo.'}
+        ? 'Your account is not allowed to create requests. The draft was not saved.'
+        : 'The draft was not saved. Check the details and try again.'}
     </p>
   )
 }

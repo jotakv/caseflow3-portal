@@ -15,61 +15,61 @@ export default function RequestDetail() {
   return (
     <>
       <PageTitle>
-        {request === null ? 'Solicitud no disponible' : 'Detalle de la solicitud'}
+        {request === null ? 'Request not available' : 'Request details'}
       </PageTitle>
       <SavedNotice />
 
       {state.status === 'loading' && (
         <p className="panel" role="status">
-          Cargando la solicitud…
+          Loading the request…
         </p>
       )}
       {state.status === 'error' && (
         <LoadError
           error={state.error}
-          message="No se ha podido cargar la solicitud."
+          message="We couldn't load the request."
           onRetry={retry}
         />
       )}
       {request === null && (
         <p className="lead" role="alert">
-          Comprueba el enlace o busca la solicitud en tu listado.
+          Check the link or find the request in your list.
         </p>
       )}
       {request && (
         <dl className="details">
           <div>
-            <dt>Referencia</dt>
+            <dt>Reference</dt>
             <dd>{request.number ?? '—'}</dd>
           </div>
           <div>
-            <dt>Estado</dt>
+            <dt>Status</dt>
             <dd>
               <span className="status">{getStatusLabel(request.status)}</span>
             </dd>
           </div>
           <div className="wide">
-            <dt>Asunto</dt>
+            <dt>Subject</dt>
             <dd dir="auto">{request.subject}</dd>
           </div>
           <div className="wide">
-            <dt>Tipo</dt>
+            <dt>Type</dt>
             <dd>{request.type ?? '—'}</dd>
           </div>
           <div>
-            <dt>Fecha de envío</dt>
+            <dt>Submitted on</dt>
             <dd>
               <DateTime value={request.submittedOn} />
             </dd>
           </div>
           <div>
-            <dt>Última actualización</dt>
+            <dt>Last updated</dt>
             <dd>
               <DateTime value={request.lastChangedOn} />
             </dd>
           </div>
           <div className="wide">
-            <dt>Descripción</dt>
+            <dt>Description</dt>
             <dd className="description" dir="auto">
               {request.description ?? '—'}
             </dd>
@@ -79,7 +79,7 @@ export default function RequestDetail() {
 
       <div className="actions">
         <Link to="/mis-solicitudes" className="button button-secondary">
-          Volver a Mis solicitudes
+          Back to My requests
         </Link>
       </div>
     </>

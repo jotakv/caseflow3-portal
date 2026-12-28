@@ -26,11 +26,11 @@ export default function LoginButton({ returnUrl }: { returnUrl: string }) {
   return (
     <div className="login">
       <button type="button" className="button" onClick={handleClick} disabled={busy}>
-        {busy ? 'Abriendo…' : 'Iniciar sesión'}
+        {busy ? 'Opening…' : 'Sign in'}
       </button>
       {failed && (
         <p className="error-text" role="alert">
-          No se ha podido abrir el inicio de sesión. Inténtalo de nuevo.
+          We couldn't open the sign-in page. Please try again.
         </p>
       )}
     </div>
