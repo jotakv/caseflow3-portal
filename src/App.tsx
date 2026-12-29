@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import RequireAuth from './components/RequireAuth'
 import Home from './pages/Home'
+import MyDecisions from './pages/MyDecisions'
 import MyRequests from './pages/MyRequests'
 import NewRequest from './pages/NewRequest'
 import NotFound from './pages/NotFound'
@@ -17,6 +18,7 @@ export default function App() {
             <Route path="nueva-solicitud" element={<NewRequest />} />
             <Route path="mis-solicitudes" element={<MyRequests />} />
             <Route path="solicitudes/:id" element={<RequestDetail />} />
+            <Route path="resoluciones" element={<MyDecisions />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Route>

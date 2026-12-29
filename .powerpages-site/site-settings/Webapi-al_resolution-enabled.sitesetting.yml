@@ -1,0 +1,4 @@
+description: Habilita la Web API para al_resolution (solo lectura, US-03.5)
+id: 3fa15016-dcb3-45b6-a7e8-7f0444ac5e75
+name: Webapi/al_resolution/enabled
+value: true

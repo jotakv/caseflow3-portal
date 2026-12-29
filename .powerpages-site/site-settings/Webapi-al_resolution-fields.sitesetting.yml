@@ -1,0 +1,4 @@
+description: Columnas públicas de al_resolution usadas por el portal. Nunca al_internalnotes, al_reason ni al_decidedbyuserid.
+id: 2d4db71d-0e86-4b8e-8174-18337e0da2b7
+name: Webapi/al_resolution/fields
+value: "_al_requestid_value,al_decidedon,al_decision,al_effectivefrom,al_effectiveto,al_iscurrent,al_ispublished,al_publicmessage,al_publishedon,al_requestid,al_resolutionid,statecode"

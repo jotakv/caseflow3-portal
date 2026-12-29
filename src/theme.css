@@ -690,3 +690,11 @@ main > *:nth-child(n + 4) {
     animation: cf-spin 1.6s linear infinite !important;
   }
 }
+
+/* Sección "Decision" del detalle de solicitud (US-03.5). */
+.section-title {
+  margin-block-start: 3rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}

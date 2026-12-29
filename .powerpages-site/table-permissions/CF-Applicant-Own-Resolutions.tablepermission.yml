@@ -1,0 +1,14 @@
+adx_entitypermission_webrole:
+- 42534dd6-ae1a-4cc3-9450-0f64f9f8a213
+append: false
+appendto: false
+create: false
+delete: false
+entitylogicalname: al_resolution
+entityname: CF - Applicant - Own Resolutions
+id: 8ef11c8e-b0c4-4b78-aa0e-b2b6182d7813
+parententitypermission: d8bb42eb-0b4e-4434-95cd-5f3e55f4f6fe
+parentrelationship: al_request_resolution
+read: true
+scope: 756150003
+write: false

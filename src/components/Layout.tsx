@@ -29,6 +29,7 @@ export default function Layout() {
               <nav className="site-nav" aria-label="Main">
                 <NavLink to="/nueva-solicitud">New request</NavLink>
                 <NavLink to="/mis-solicitudes">My requests</NavLink>
+                <NavLink to="/resoluciones">Resolved requests</NavLink>
               </nav>
               <div className="session">
                 <span className="user-name" dir="auto">
