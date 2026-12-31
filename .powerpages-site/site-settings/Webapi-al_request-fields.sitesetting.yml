@@ -1,4 +1,4 @@
 description: Columnas usadas por el portal en al_request
 id: 5f446135-ee4a-4b1a-a88f-92781f28ada1
 name: Webapi/al_request/fields
-value: "_al_requesttypeid_value,al_applicantcontactid,al_description,al_laststatuschangedon,al_name,al_requestid,al_requestnumber,al_requesttypeid"
+value: "_al_requesttypeid_value,al_applicantcontactid,al_description,al_laststatuschangedon,al_name,al_requestid,al_requestnumber,al_requeststatus,al_requesttypeid,al_submittedon"

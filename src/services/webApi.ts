@@ -29,6 +29,7 @@ async function send(path: string, init: RequestInit, prefer?: string): Promise<R
   }
   if (init.body) headers['Content-Type'] = 'application/json'
   if (prefer) headers.Prefer = prefer
+  Object.assign(headers, init.headers as Record<string, string> | undefined)
   return fetch(path, { ...init, headers, credentials: 'same-origin' })
 }
 
@@ -71,6 +72,13 @@ export async function create(entitySet: string, body: object): Promise<string | 
     response.headers.get('OData-EntityId') ??
     response.headers.get('Location')
   return id?.match(/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i)?.[0]
+}
+
+/** Actualiza un registro existente. If-Match evita que un PATCH cree el registro si no existe. */
+export async function update(path: string, body: object): Promise<void> {
+  await trackLoading(() =>
+    request(`/_api/${path}`, { method: 'PATCH', body: JSON.stringify(body), headers: { 'If-Match': '*' } }),
+  )
 }
 
 /** El enlace a la página siguiente es absoluto: se conserva solo la ruta, en este mismo sitio. */

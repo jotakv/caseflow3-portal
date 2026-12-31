@@ -1,5 +1,5 @@
 import { getCurrentUser } from './authService'
-import { ApiError, create, FORMATTED, getJson, odataUrl, toLocalPath } from './webApi'
+import { ApiError, create, FORMATTED, getJson, odataUrl, toLocalPath, update } from './webApi'
 
 // Límites reales de las columnas en Dataverse.
 export const SUBJECT_MAX = 150
@@ -56,7 +56,10 @@ interface RequestRow {
 
 // Cada columna usada aquí debe figurar en Webapi/<tabla>/fields, y ninguna más.
 const SUMMARY_COLUMNS =
-  'al_requestid,al_requestnumber,al_name,_al_requesttypeid_value,al_laststatuschangedon'
+  'al_requestid,al_requestnumber,al_name,_al_requesttypeid_value,al_requeststatus,al_submittedon,al_laststatuschangedon'
+
+export const STATUS_DRAFT = 120910000
+const STATUS_SUBMITTED = 120910001
 
 function toSummary(row: RequestRow): RequestSummary {
   return {
@@ -131,4 +134,13 @@ export async function createDraft(draft: Draft): Promise<string | undefined> {
     'al_requesttypeid@odata.bind': `/al_requesttypes(${draft.typeId})`,
     'al_applicantcontactid@odata.bind': `/contacts(${contactId})`,
   })
+}
+
+/**
+ * Envía un borrador propio (KB-Q07). Solo se manda el estado: el servidor comprueba que la solicitud es de la persona
+ * conectada y está en borrador, y fija la fecha de envío y el historial.
+ */
+export async function submitRequest(id: string): Promise<void> {
+  if (!GUID.test(id)) throw new ApiError(404)
+  await update(`al_requests(${id})`, { al_requeststatus: STATUS_SUBMITTED })
 }

@@ -1,11 +1,13 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import DateTime from '../components/DateTime'
 import LoadError from '../components/LoadError'
 import PageTitle from '../components/PageTitle'
 import ResolutionDetails from '../components/ResolutionDetails'
 import SavedNotice from '../components/SavedNotice'
+import SubmitDraft from '../components/SubmitDraft'
 import { useLoad } from '../hooks/useLoad'
-import { getRequest } from '../services/requestService'
+import { getRequest, STATUS_DRAFT } from '../services/requestService'
 import { getDecisionLabel, getResolutionForRequest, type Resolution } from '../services/resolutionService'
 import { getStatusLabel } from '../services/requestStatus'
 
@@ -19,6 +21,7 @@ export default function RequestDetail() {
     [request?.id],
   )
   const resolution = decision.state.status === 'ready' ? decision.state.data : null
+  const [submitted, setSubmitted] = useState(false)
 
   return (
     <>
@@ -26,6 +29,13 @@ export default function RequestDetail() {
         {request === null ? 'Request not available' : 'Request details'}
       </PageTitle>
       <SavedNotice />
+      <div role="status">
+        {submitted && request && request.status !== STATUS_DRAFT && (
+          <p className="notice">
+            Your request was submitted{request.number ? `. Your reference is ${request.number}` : ''}.
+          </p>
+        )}
+      </div>
 
       {state.status === 'loading' && (
         <p className="panel" role="status">
@@ -87,7 +97,17 @@ export default function RequestDetail() {
         </dl>
       )}
 
-      {request && (
+      {request && request.status === STATUS_DRAFT && (
+        <SubmitDraft
+          requestId={request.id}
+          onSubmitted={() => {
+            setSubmitted(true)
+            retry()
+          }}
+        />
+      )}
+
+      {request && request.status !== STATUS_DRAFT && (
         <section aria-labelledby="decision-heading">
           <h2 id="decision-heading" className="section-title">
             Decision
